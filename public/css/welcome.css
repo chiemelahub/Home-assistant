@@ -1,0 +1,89 @@
+/* Welcome screen styles */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 20px;
+}
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+}
+.brand-mark svg { width: 18px; height: 18px; }
+
+.btn-small { padding: 9px 16px; font-size: 14px; border-radius: 10px; }
+.btn-block { width: 100%; }
+
+.hero { max-width: 640px; margin: 0 auto; padding: 36px 20px 8px; }
+.hero h1 { font-size: clamp(34px, 9vw, 46px); margin: 8px 0 16px; }
+.lead { color: var(--muted); font-size: 17px; line-height: 1.6; margin: 0 0 24px; }
+.hero-actions { display: grid; gap: 12px; }
+.hero-note { color: var(--muted); font-size: 13px; margin: 16px 0 0; }
+
+.illustration {
+  max-width: 600px;
+  margin: 28px 20px 0;
+  padding: 28px;
+  border-radius: 28px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+.illustration svg { display: block; width: 100%; height: auto; }
+
+.band { background: var(--surface-soft); margin-top: 48px; padding: 44px 20px; }
+.inner { max-width: 640px; margin: 0 auto; }
+.band h2, .section h2 { font-size: 30px; margin-bottom: 10px; }
+
+.feature { margin-top: 16px; }
+.feature h3 { font-size: 22px; margin-bottom: 6px; }
+.feature p { margin: 0 0 14px; }
+.feature-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+.feature-icon svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+
+.section { padding: 44px 20px; }
+.plan { margin-top: 16px; }
+.plan-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.plan h3 { font-size: 26px; }
+.plan ul { list-style: none; padding: 0; margin: 16px 0 20px; display: grid; gap: 10px; }
+.plan li::before { content: "\2713"; color: var(--gold); font-weight: 700; margin-right: 10px; }
+.plan-premium { background: var(--surface-soft); border-color: var(--gold); }
+.small { font-size: 14px; }
+
+.footer {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  border-top: 1px solid var(--border);
+}
