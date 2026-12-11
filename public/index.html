@@ -4,9 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Home Assistant</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#faf7f2">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
 </head>
 <body style="background:#faf7f2;font-family:Georgia,serif;text-align:center;padding:80px 20px;color:#2a211c;">
   <h1>Home Assistant</h1>
-  <p style="color:#9a7b3f;">Hello! Our test page is working.</p>
+  <p style="color:#9a7b3f;">Hello! Our test page is now installable.</p>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/sw.js");
+      });
+    }
+  </script>
 </body>
 </html>
