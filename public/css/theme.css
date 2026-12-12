@@ -1,0 +1,185 @@
+/* Home Assistant: warm theme, layered on top of styles.css and welcome.css */
+
+:root {
+  --bg: #FBF7F0;
+  --surface: #FFFDF9;
+  --surface-soft: #F4EBDB;
+  --border: #E8DCC6;
+  --text: #2A211C;
+  --muted: #6F645A;
+  --gold: #7E5F22;
+  --gold-bright: #C9A45C;
+  --gold-soft: #F3E6C8;
+  --button: #2A211C;
+  --button-text: #FBF7F0;
+  --sage: #9DB095;
+  --sage-soft: #E8EFE3;
+  --sage-ink: #4F6648;
+  --rose: #D9A5A0;
+  --rose-soft: #F8E6E2;
+  --rose-ink: #8E4F4B;
+  --terracotta: #C47B5E;
+  --peach: #F2C9A8;
+  --shadow: 0 6px 20px rgba(42, 33, 28, 0.07);
+  --btn-shadow: 0 6px 16px rgba(42, 33, 28, 0.18);
+  --radius: 22px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Dark mode: follows the phone unless the user chooses light */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16120E;
+    --surface: #201A15;
+    --surface-soft: #2A221B;
+    --border: #3A3027;
+    --text: #F4EDE3;
+    --muted: #B3A698;
+    --gold: #DDB872;
+    --gold-bright: #D0AA62;
+    --gold-soft: #3A2F1F;
+    --button: #F1E6D0;
+    --button-text: #2A211C;
+    --sage-soft: #2B3528;
+    --sage-ink: #B9CFB1;
+    --rose-soft: #3B2A28;
+    --rose-ink: #E8BBB5;
+    --shadow: none;
+    --btn-shadow: none;
+  }
+}
+
+/* Dark mode: chosen by the user */
+:root[data-theme="dark"] {
+  --bg: #16120E;
+  --surface: #201A15;
+  --surface-soft: #2A221B;
+  --border: #3A3027;
+  --text: #F4EDE3;
+  --muted: #B3A698;
+  --gold: #DDB872;
+  --gold-bright: #D0AA62;
+  --gold-soft: #3A2F1F;
+  --button: #F1E6D0;
+  --button-text: #2A211C;
+  --sage-soft: #2B3528;
+  --sage-ink: #B9CFB1;
+  --rose-soft: #3B2A28;
+  --rose-ink: #E8BBB5;
+  --shadow: none;
+  --btn-shadow: none;
+}
+
+html { scroll-behavior: smooth; }
+body { transition: background-color 0.35s ease, color 0.35s ease; }
+
+/* Buttons and cards: comfortable touch size and gentle press */
+.btn {
+  min-height: 48px;
+  box-shadow: var(--btn-shadow);
+  transition: transform 0.15s var(--ease), box-shadow 0.2s ease, opacity 0.2s ease;
+}
+.btn-secondary { box-shadow: none; }
+.btn-small { min-height: 44px; }
+.btn:active { transform: scale(0.97); }
+.card {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s ease;
+}
+.card:active { transform: scale(0.985); }
+.link { transition: opacity 0.2s ease; }
+.link:active { opacity: 0.7; }
+.btn:focus-visible, .link:focus-visible {
+  outline: 3px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+/* Welcome screen finishing touches */
+.topbar {
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.illustration {
+  background: linear-gradient(160deg, var(--surface-soft), var(--bg));
+  transition: transform 0.3s var(--ease);
+}
+.illustration:active { transform: scale(0.99); }
+.band { background: var(--surface-soft); }
+.band .feature:nth-of-type(1) .feature-icon { background: var(--sage-soft); color: var(--sage-ink); }
+.band .feature:nth-of-type(2) .feature-icon { background: var(--rose-soft); color: var(--rose-ink); }
+.band .feature:nth-of-type(3) .feature-icon { background: var(--gold-soft); color: var(--gold); }
+.plan-premium { background: linear-gradient(180deg, var(--surface-soft), var(--gold-soft)); }
+
+/* Movement: short and meaningful */
+@keyframes ha-fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes ha-swing {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(5deg); }
+  45% { transform: rotate(-3.5deg); }
+  70% { transform: rotate(2deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes ha-ring-fill {
+  from { stroke-dashoffset: 251; }
+}
+@keyframes ha-pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes ha-spark {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to { transform: translateY(-26px) scale(0.4); opacity: 0; }
+}
+@keyframes ha-fall {
+  from { transform: translateY(-14px) rotate(0deg); opacity: 1; }
+  to { transform: translateY(60px) rotate(200deg); opacity: 0; }
+}
+
+.hero > * { animation: ha-fade-up 0.7s var(--ease) both; }
+.hero > *:nth-child(1) { animation-delay: 0.05s; }
+.hero > *:nth-child(2) { animation-delay: 0.12s; }
+.hero > *:nth-child(3) { animation-delay: 0.2s; }
+.hero > *:nth-child(4) { animation-delay: 0.28s; }
+.hero > *:nth-child(5) { animation-delay: 0.36s; }
+.illustration { animation: ha-fade-up 0.8s var(--ease) 0.35s both; }
+
+.illustration.ha-swing svg line,
+.illustration.ha-swing svg path[d^="M184 128"] {
+  transform-box: view-box;
+  transform-origin: 200px 82px;
+  animation: ha-swing 2.4s ease-out;
+}
+
+.ha-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s var(--ease);
+}
+.ha-reveal.ha-in { opacity: 1; transform: none; }
+
+/* Reduced motion: follows the phone, or the user's own choice */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) *,
+  html:not([data-motion="full"]) *::before,
+  html:not([data-motion="full"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html:not([data-motion="full"]) .ha-reveal { opacity: 1 !important; transform: none !important; }
+}
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+html[data-motion="reduce"] .ha-reveal { opacity: 1 !important; transform: none !important; }
