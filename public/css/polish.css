@@ -1,0 +1,38 @@
+/* Home Assistant: small polish fixes, loaded after theme.css */
+
+/* 1. Keep the footer links clear of the Appearance button */
+.footer { padding-bottom: 104px; }
+
+/* 2. Keep plan titles on one line */
+.plan-head { flex-wrap: wrap; row-gap: 4px; }
+.plan h3 { white-space: nowrap; }
+
+/* 3. A slightly wider lamp swing */
+@keyframes ha-swing-wide {
+  0% { transform: rotate(0deg); }
+  18% { transform: rotate(10deg); }
+  40% { transform: rotate(-7deg); }
+  62% { transform: rotate(4.5deg); }
+  82% { transform: rotate(-2deg); }
+  100% { transform: rotate(0deg); }
+}
+.illustration.ha-swing svg line,
+.illustration.ha-swing svg path[d^="M184 128"] {
+  animation: ha-swing-wide 2.5s ease-out;
+}
+
+/* 4. In Reduce mode, nothing dips when pressed */
+html[data-motion="reduce"] .btn:active,
+html[data-motion="reduce"] .card:active,
+html[data-motion="reduce"] .illustration:active,
+html[data-motion="reduce"] .ha-fab:active {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) .btn:active,
+  html:not([data-motion="full"]) .card:active,
+  html:not([data-motion="full"]) .illustration:active,
+  html:not([data-motion="full"]) .ha-fab:active {
+    transform: none;
+  }
+}
