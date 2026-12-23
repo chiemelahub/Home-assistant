@@ -87,3 +87,64 @@
   gap: 20px;
   border-top: 1px solid var(--border);
 }
+/* ULOAURA magical mascot - Aura */
+
+.aura-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  max-width: 600px;
+  margin: 24px auto;
+  padding: 12px 20px;
+}
+
+.aura-welcome img {
+  width: clamp(140px, 38vw, 210px);
+  height: auto;
+  object-fit: contain;
+  animation: aura-float 3s ease-in-out infinite;
+  filter: drop-shadow(0 8px 12px rgba(154, 123, 63, 0.15));
+}
+
+.aura-message {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.aura-message strong {
+  color: var(--gold);
+  font-family: var(--font-heading);
+  font-size: 18px;
+}
+
+.aura-message p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 6px 0 0;
+}
+
+@keyframes aura-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@media (max-width: 420px) {
+  .aura-welcome {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .aura-welcome img {
+    width: 145px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-welcome img {
+    animation: none;
+  }
+}
