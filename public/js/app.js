@@ -58,7 +58,16 @@
         <button class="btn btn-secondary btn-block" data-go="explore">Explore Preview Workspace</button>
       </div>
       <p class="hero-note">Mobile-first web experience &middot; Free &amp; Premium ready</p>
-    </section>
+        </section>
+
+    <div class="aura-welcome">
+      <img src="/images/aura.png" alt="Aura, your ULOAURA magical companion">
+      <div class="aura-message">
+        <strong>Hello, I'm Aura! 🦋</strong>
+        <p>Let's make your home happier together.</p>
+      </div>
+    </div>
+
     <div class="illustration">${ART}</div>
     <section class="band"><div class="inner">
       <h2>Designed for real households, without technical clutter</h2>
