@@ -1,4 +1,4 @@
-// Home Assistant service worker (minimal version)
+// ULOAURA service worker (minimal version)
 self.addEventListener("install", () => {
   self.skipWaiting();
 });
