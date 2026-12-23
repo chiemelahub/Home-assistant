@@ -61,7 +61,7 @@
         </section>
 
     <div class="aura-welcome">
-      <img src="/images/aura.png" alt="Aura, your ULOAURA magical companion" data-aura-greet>
+      <img src="/images/Aura.png" alt="Aura, your ULOAURA magical companion" data-aura-greet>
       <div class="aura-message">
         <strong>Hello, I'm Aura! 🦋</strong>
         <p>Let's make your home happier together.</p>
