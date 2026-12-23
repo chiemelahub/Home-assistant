@@ -43,7 +43,7 @@
       <div class="feature-icon">${icon}</div>
       <h3>${title}</h3>
       <p class="muted">${text}</p>
-      <a class="link" href="#" data-go="${go}">${linkText} &rarr;</a>
+      <a class="link" href="#" data-go="${go}">${linkText} &rarr;<a>
     </div>`;
   }
 
