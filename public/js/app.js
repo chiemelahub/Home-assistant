@@ -136,7 +136,29 @@
     e.preventDefault();
     location.hash = "#/" + el.getAttribute("data-go");
   });
+// Aura's greetings
+var auraGreetings = [
+  "Hello again, lovely! Ready to make your home happier? 💛",
+  "You're doing amazing! I'm right here to help. 🦋",
+  "A little progress every day makes a beautiful home! ✨",
+  "Shall we make today a lovely and productive day? 🌸",
+  "Welcome home! Let's make magic happen together! 💕"
+];
 
+var auraGreetingIndex = 0;
+
+document.addEventListener("click", function (e) {
+  var aura = e.target.closest("[data-aura-greet]");
+  if (!aura) return;
+
+  var message = document.querySelector(".aura-message p");
+  if (!message) return;
+
+  message.textContent = auraGreetings[auraGreetingIndex];
+
+  auraGreetingIndex =
+    (auraGreetingIndex + 1) % auraGreetings.length;
+});
   window.addEventListener("hashchange", render);
   render();
 })();
