@@ -1,4 +1,4 @@
-// Home Assistant: screens and navigation
+// ULOAURA: screens and navigation
 
 (function () {
   var app = document.getElementById("app");
@@ -35,7 +35,7 @@
   };
 
   function topbar(button) {
-    return `<header class="topbar"><div class="brand"><span class="brand-mark">${LOGO}</span>Home Assistant</div>${button}</header>`;
+    return `<header class="topbar"><div class="brand"><span class="brand-mark">${LOGO}</span>ULOAURA</div>${button}</header>`;
   }
 
   function feature(icon, title, text, go, linkText) {
@@ -52,7 +52,7 @@
     <section class="hero">
       <p class="eyebrow">Household Organization &amp; Daily Rhythm</p>
       <h1>A calm, welcoming system for your home.</h1>
-      <p class="lead">Home Assistant helps individuals and families coordinate daily responsibilities, build steady morning and evening routines, and see household progress at a glance&mdash;designed to feel effortless from day one.</p>
+      <p class="lead">ULOAURA helps individuals and families coordinate daily responsibilities, build steady morning and evening routines, and see household progress at a glance&mdash;designed to feel effortless from day one.</p>
       <div class="hero-actions">
         <button class="btn btn-block" data-go="create">Get Started &rarr;</button>
         <button class="btn btn-secondary btn-block" data-go="explore">Explore Preview Workspace</button>
@@ -96,7 +96,7 @@
       </div>
     </div></section>
     <footer class="footer">
-      <div class="brand"><span class="brand-mark">${LOGO}</span>Home Assistant</div>
+      <div class="brand"><span class="brand-mark">${LOGO}</span>ULOAURA </div>
       <a class="link" href="#" data-go="signin">Sign In</a>
       <a class="link" href="#" data-go="dashboard">Preview Dashboard</a>
       <a class="link" href="#" data-go="membership">Membership Plans</a>
