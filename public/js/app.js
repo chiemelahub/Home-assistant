@@ -121,8 +121,67 @@
       <p style="margin-top:20px;"><button class="btn btn-secondary" data-go="welcome">&larr; Back to Welcome</button></p>
     </main>`;
   }
+function dashboard() {
+  return topbar("") + `<main class="page">
 
-  var screens = { welcome: welcome };
+    <section class="card card-soft">
+      <p class="eyebrow">YOUR HOME, IN HARMONY</p>
+      <h1 style="font-size:32px;margin:8px 0;">
+        Welcome home! 💛
+      </h1>
+      <p class="muted">
+        Let's make today a beautiful and productive day.
+      </p>
+    </section>
+
+    <div class="aura-welcome">
+      <img src="/images/Aura.png"
+           alt="Aura, your ULOAURA magical companion"
+           data-aura-greet>
+      <div class="aura-message">
+        <strong>Hello, lovely! 🦋</strong>
+        <p>I'm here to help make your home happier.</p>
+      </div>
+    </div>
+
+    <section style="margin-top:28px;">
+      <p class="eyebrow">YOUR HOUSEHOLD</p>
+      <h2 style="font-size:26px;margin:6px 0 16px;">
+        Today's Overview
+      </h2>
+
+      <div class="card">
+        <h3>Today's Tasks</h3>
+        <p class="muted">Your household tasks will appear here.</p>
+      </div>
+
+      <div class="card" style="margin-top:12px;">
+        <h3>Daily Routines</h3>
+        <p class="muted">Your morning, afternoon and evening routines.</p>
+      </div>
+
+      <div class="card" style="margin-top:12px;">
+        <h3>Family Activity</h3>
+        <p class="muted">See how everyone is contributing.</p>
+      </div>
+    </section>
+
+    <section style="margin-top:28px;">
+      <p class="eyebrow">YOUR PROGRESS</p>
+      <div class="card card-soft">
+        <h3>Every little step counts! ✨</h3>
+        <p class="muted">
+          Your household progress will appear here.
+        </p>
+      </div>
+    </section>
+
+  </main>`;
+}
+  var screens = {
+  welcome: welcome,
+  dashboard: dashboard
+};
 
   function render() {
     var route = (location.hash || "#/welcome").replace("#/", "");
