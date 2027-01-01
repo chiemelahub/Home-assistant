@@ -143,7 +143,14 @@
         border-radius:17px; background:var(--ua-surface); box-shadow:var(--ua-shadow); }
       .ua-bubble strong { color:var(--ua-gold); }
       .ua-bubble p { margin:5px 0 0; color:var(--ua-muted); font-size:13px; line-height:1.5; }
-      @keyframes ua-float { 50% { transform:translateY(-7px); } }
+      @keyframes ua-float {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg) scale(1.03);
+  }
+}
       .ua-progress { height:10px; margin:12px 0; overflow:hidden; border-radius:99px; background:var(--ua-soft); }
       .ua-progress span { display:block; height:100%; border-radius:99px; background:var(--ua-gold); transition:width .3s; }
       .ua-task { display:flex; align-items:center; gap:10px; padding:12px 0; border-bottom:1px solid var(--ua-border); }
