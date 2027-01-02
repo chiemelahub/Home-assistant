@@ -196,11 +196,43 @@
   }
 
   function aura(message) {
-    return '<div class="ua-aura">' +
-      '<img src="/images/Aura.png" alt="Aura, your ULOAURA companion" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\';">' +
-      '<span class="ua-aura-fallback" style="display:none" aria-hidden="true">🦋</span>' +
-      '<div class="ua-bubble"><strong>Hello, lovely!</strong><p>' + escapeHTML(message) + '</p></div>' +
-      '</div>';
+  if (!window.uaAuraTapReady) {
+    window.uaAuraTapReady = true;
+
+    document.addEventListener('click', function(event) {
+      var companion = event.target.closest('.ua-aura');
+
+      if (!companion) return;
+
+      var bubble = companion.querySelector('.ua-bubble p');
+      if (!bubble) return;
+
+      var messages = [
+        "I'm Aura! Let's make today feel a little lighter.",
+        "You're doing wonderfully. Remember, little steps count!",
+        "Welcome home! I'm happy you're here.",
+        "Need a little help? I'm right here beside you.",
+        "Every little effort makes your home more beautiful.",
+        "Let's make something lovely happen today!",
+        "Don't forget to celebrate your small victories!"
+      ];
+
+      var current = Number(
+        companion.getAttribute('data-aura-message') || 0
+      );
+
+      var next = (current + 1) % messages.length;
+
+      companion.setAttribute('data-aura-message', next);
+      bubble.textContent = messages[next];
+    });
+  }
+
+  return '<div class="ua-aura" style="cursor:pointer" data-aura-message="0">' +
+    '<img src="/images/Aura.png" alt="Aura, your ULOAURA companion" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\';">' +
+    '<span class="ua-aura-fallback" style="display:none" aria-hidden="true">🦋</span>' +
+    '<div class="ua-bubble"><strong>Hello, lovely!</strong><p>' + escapeHTML(message) + '</p></div>' +
+    '</div>';
   }
 
   function nav(active) {
